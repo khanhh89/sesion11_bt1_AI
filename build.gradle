@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.rikkeipay'
+version = '0.0.1-SNAPSHOT'
+description = 'RikkeiPay Assistant - Tracing Infrastructure & Non-Blocking Defense (Session 11 BT1)'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.spring.io/milestone' }
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:1.0.0-M1"
+    }
+}
+
+dependencies {
+    // Core Spring Boot Starters
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    
+    // Spring AI Starter
+    implementation 'org.springframework.ai:spring-ai-openai-spring-boot-starter'
+
+    // Micrometer Tracing Bridge with OpenTelemetry
+    implementation 'io.micrometer:micrometer-tracing-bridge-otel'
+    
+    // OpenTelemetry OTLP Exporter
+    implementation 'io.opentelemetry:opentelemetry-exporter-otlp'
+
+    // Langfuse Java Client SDK
+    implementation 'com.langfuse:langfuse-java:0.2.0'
+
+    // Utilities
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

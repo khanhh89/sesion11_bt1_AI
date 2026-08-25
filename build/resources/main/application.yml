@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rikkeipay-tracing-defense
+  ai:
+    openai:
+      api-key: demo-key-for-rikkeipay-assistant
+      base-url: https://api.openai.com
+
+# Management & Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus, env
+  tracing:
+    sampling:
+      probability: 1.0 # Trace 100% of transactions in dev/test environment
+    propagation:
+      type: W3C
+  otlp:
+    tracing:
+      endpoint: http://localhost:3000/api/public/otlp/v1/traces
+      headers:
+        Authorization: "Basic cGstbGYtMTIzNDU2Nzg5MDpzay1sZi0wOTg3NjU0MzIx" # Base64 of pk-lf-1234567890:sk-lf-0987654321
+      export:
+        enabled: true
+
+# OpenTelemetry Batch Span Processor Defensive Parameters
+rikkeipay:
+  tracing:
+    batch-processor:
+      max-queue-size: 2048        # Maximum number of pending spans stored in RAM queue
+      schedule-delay: 5000ms      # Maximum delay interval (in milliseconds) between batch exports
+      max-export-batch-size: 512   # Maximum number of spans exported per single OTLP payload
+      export-timeout: 3000ms      # Maximum wait time for export call completion before timing out
+    langfuse:
+      public-key: "pk-lf-1234567890"
+      secret-key: "sk-lf-0987654321"
+      host: "http://localhost:3000"
+
+logging:
+  level:
+    root: INFO
+    com.rikkeipay: DEBUG
+    io.opentelemetry: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - [traceId=%X{traceId:-} spanId=%X{spanId:-}] - %msg%n"

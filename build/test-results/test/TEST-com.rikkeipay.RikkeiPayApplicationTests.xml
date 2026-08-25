@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rikkeipay.RikkeiPayApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-08-25T03:28:01" hostname="DESKTOP-EA8PC6A" time="0.858">
+  <properties/>
+  <testcase name="contextLoads()" classname="com.rikkeipay.RikkeiPayApplicationTests" time="0.858"/>
+  <system-out><![CDATA[10:27:58.356 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.rikkeipay.RikkeiPayApplicationTests]: RikkeiPayApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:27:58.462 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.rikkeipay.RikkeiPayApplication for test class com.rikkeipay.RikkeiPayApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-08-25 10:27:58.946 [Test worker] WARN  o.s.b.t.j.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer - [traceId= spanId=] - 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/C:/Users/khanh/.gradle/caches/modules-2/files-2.1/com.vaadin.external.google/android-json/0.0.20131108.vaadin1/fa26d351fe62a6a17f5cda1287c1c6110dec413f/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/C:/Users/khanh/.gradle/caches/modules-2/files-2.1/org.json/json/20231013/e22e0c040fe16f04ffdb85d851d77b07fc05ea52/json-20231013.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-08-25 10:27:58.961 [Test worker] INFO  c.r.RikkeiPayApplicationTests - [traceId= spanId=] - Starting RikkeiPayApplicationTests using Java 17.0.12 with PID 11796 (started by khanh in D:\Java\AI_Integation\sesion11\bt1)
+2026-08-25 10:27:58.961 [Test worker] DEBUG c.r.RikkeiPayApplicationTests - [traceId= spanId=] - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-08-25 10:27:58.962 [Test worker] INFO  c.r.RikkeiPayApplicationTests - [traceId= spanId=] - No active profile set, falling back to 1 default profile: "default"
+2026-08-25 10:28:00.378 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] - [OTLP Exporter] Initializing OtlpHttpSpanExporter connecting to Langfuse OTLP Endpoint: http://localhost:3000/api/public/otlp/v1/traces
+2026-08-25 10:28:00.380 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] - [OTLP Exporter] Authorization Header configured with Basic Auth Base64.
+2026-08-25 10:28:00.594 [Test worker] DEBUG i.o.e.i.http.HttpExporterBuilder - [traceId= spanId=] - Using HttpSender: io.opentelemetry.exporter.sender.okhttp.internal.OkHttpHttpSender
+2026-08-25 10:28:00.601 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] - [OTLP Exporter] Successfully connected to OTLP Endpoint: http://localhost:3000/api/public/otlp/v1/traces
+2026-08-25 10:28:00.603 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] - ==========================================================================
+2026-08-25 10:28:00.603 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] - [OTel Defense System] Initializing Non-Blocking BatchSpanProcessor...
+2026-08-25 10:28:00.603 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] -  - maxQueueSize: 2048 (RAM Buffer Capacity)
+2026-08-25 10:28:00.603 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] -  - scheduleDelay: 5000 ms (Batch Export Frequency)
+2026-08-25 10:28:00.603 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] -  - maxExportBatchSize: 512 (Spans per OTLP Payload)
+2026-08-25 10:28:00.603 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] -  - exportTimeout: 3000 ms (Network Timeout Boundary)
+2026-08-25 10:28:00.603 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] -  - Defense Policy: Drop Spans on Queue Overflow (Zero Thread Blocking on Core Banking)
+2026-08-25 10:28:00.603 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] - ==========================================================================
+2026-08-25 10:28:00.641 [Test worker] INFO  c.r.config.OpenTelemetryConfig - [traceId= spanId=] - [OpenTelemetry] SdkTracerProvider configured with BatchSpanProcessor successfully.
+2026-08-25 10:28:00.648 [Test worker] DEBUG i.o.sdk.internal.JavaVersionSpecific - [traceId= spanId=] - Using the APIs optimized for: Java 9+
+2026-08-25 10:28:01.834 [Test worker] INFO  o.s.b.a.e.web.EndpointLinksResolver - [traceId= spanId=] - Exposing 4 endpoints beneath base path '/actuator'
+2026-08-25 10:28:01.896 [Test worker] INFO  c.r.RikkeiPayApplicationTests - [traceId= spanId=] - Started RikkeiPayApplicationTests in 3.262 seconds (process running for 4.576)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
